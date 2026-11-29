@@ -172,7 +172,8 @@ public class DDDTinkersIntegration extends DDDTiCIntegration {
 					TiCBleedDistribution.update();
 				}
 			}
-		});
+		},
+		new BattleSignBehaviourOverride());
 	}
 
 	@Override

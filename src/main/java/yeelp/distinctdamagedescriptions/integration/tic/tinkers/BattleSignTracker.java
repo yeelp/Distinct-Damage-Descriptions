@@ -32,5 +32,4 @@ public class BattleSignTracker extends AbstractTracker {
 		}
 		return false;
 	}
-
 }
