@@ -64,8 +64,11 @@ public final class EnderSkillsDistribution extends DDDAbstractPredefinedDistribu
 
 	@Override
 	public Optional<IDamageDistribution> getDamageDistribution(@Nonnull DamageSource src, @Nonnull EntityLivingBase target) {
-		SkillType type = SkillType.getSkillType(src);
+		if(!(src.getTrueSource() instanceof EntityLivingBase)) {
+			return Optional.empty();
+		}
 		EntityLivingBase owner = (EntityLivingBase) src.getTrueSource();
+		SkillType type = SkillType.getSkillType(src);
 		if(type == null || owner == null) {
 			return Optional.empty();
 		}
